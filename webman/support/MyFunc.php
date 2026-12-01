@@ -107,20 +107,20 @@ class MyFunc
 
         $file = $request->file($userfile);
         if ($file == null) {
-            throw new Exception(message: "Param [{$userfile}] is required");
+            throw new Exception(code: 470, message: "Param [{$userfile}] is required");
         }
 
         $file_size = $file->getSize() / 1000;  // convert to KB, actual in Bytes
         if ($file_size < 1) {
-            throw new Exception(message: "[{$userfile}] must not empty");
+            throw new Exception(code: 471, message: "[{$userfile}] must not empty");
         } else if ($file_size > $max_size) {
-            throw new Exception(message: "[{$userfile}] file size not allowed, max size: {$max_size} KB");
+            throw new Exception(code: 472, message: "[{$userfile}] file size not allowed, max size: {$max_size} KB");
         }
 
         $file_ext = $file->getUploadExtension();
         if (!in_array($file_ext, $allowed_types)) {
             $allowedtypes = implode("|", $allowed_types);
-            throw new Exception(message: "[{$userfile}] file extension not allowed, except: [{$allowedtypes}]");
+            throw new Exception(code: 473, message: "[{$userfile}] file extension not allowed, except: [{$allowedtypes}]");
         }
 
         $file_name = $config['file_name'] ?? $file->getUploadName();
@@ -160,7 +160,7 @@ class MyFunc
                 return $result['ObjectURL'];
             }
         } catch (S3Exception $e) {
-            throw new Exception(message: $e->getMessage());
+            throw new Exception(code: 479, message: $e->getMessage());
         }
     }
 
