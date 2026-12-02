@@ -722,11 +722,11 @@ class Exam_v1
                 ->first();
 
             if ($exam_result == null) {
-                throw new Exception("Incorrect examination !!");
+                throw new Exception(code: 401, message: "Incorrect examination !!");
             }
 
             if (!empty($exam_result->status)) {
-                throw new Exception("Examination has been finished !!");
+                throw new Exception(code: 402, message: "Examination has been finished !!");
             }
 
             // REPLACE ANSWER_KEYS
@@ -734,7 +734,7 @@ class Exam_v1
             $arrAnswerKeys = explode(',', $exam_result->answer_keys);
             $index = array_keys($arrQuestions, $data->question_id);
             if ($index == false) {
-                throw new Exception("Incorrect [question_id] !!");
+                throw new Exception(code: 403, message: "Incorrect [question_id] !!");
             }
             $arrAnswerKeys[$index[0]] = $data->answered_key ?? 'X';
 
